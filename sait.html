@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW</title>
+<link rel="stylesheet" href="css/sait.css">
+<link rel="shortcut icon" href="https://www.bmw.com/etc.clientlibs/settings/wcm/designs/bmwcom/base/resources/ci2020/img/logo-bmw-com-gray.svg" type="image/x-icon">
+<style>
+body, html{
+  margin:0; padding:0;
+  font-family:Poppins, sans-serif;
+  background:#000; color:#fff;
+}
+
+/* Header */
+header{
+  position:fixed; top:0; width:100%;
+  z-index:10;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 40px;
+  background:rgba(0,0,0,0.3);
+}
+header .logo{font-size:24px;font-weight:700;}
+header nav a{color:#fff;margin-left:24px;text-decoration:none;font-weight:500;}
+
+/* Hero section */
+.hero{
+  position:relative; height:100vh; overflow:hidden;
+}
+.hero video{
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  object-fit:cover; z-index:0; opacity:0; transition:opacity 1s ease;
+}
+.hero video.show{
+  opacity:1;
+}
+.hero .overlay{
+  position:relative; z-index:2;
+  width:100%; text-align:center;
+  top:50%; transform:translateY(-50%);
+  padding:0 20px;
+}
+.hero h1{font-size:48px;margin:0;}
+.hero p{font-size:18px;margin-top:16px;}
+.hero .cta{margin-top:24px;}
+.hero .cta a{
+  display:inline-block; padding:14px 28px; margin:0 12px;
+  border-radius:10px; background:linear-gradient(90deg,#1e90ff,#0ea5e9);
+  color:#000;font-weight:600;text-decoration:none;transition:0.3s;
+}
+.hero .cta a:hover{transform:scale(1.05);}
+
+/* Logo animatsiyasi */
+.logo-anim {
+  width: 120px;
+  margin: 0 auto 30px;
+  animation: spin 6s linear infinite;
+}
+.logo-anim img {
+  width: 100%;
+  display: block;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* BMW Configure Button */
+.cta-configure {
+  text-align: center;
+  margin-top: 30px;
+}
+.cta-configure a{
+  display: inline-block;
+  padding: 16px 32px;
+  background: linear-gradient(90deg,#ff0000,#ff4500);
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.cta-configure a:hover{
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255,69,0,0.6);
+}
+
+/* Models section */
+.models{
+  padding:80px 40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:16px;
+}
+.model{
+  border-radius:12px; overflow:hidden; transition:transform 0.3s;
+  cursor:pointer; background:rgba(255,255,255,0.03);
+}
+.model img{
+  width:100%; height:auto; object-fit:cover; border-radius:8px;
+}
+
+/* Gallery Section (alohida video sektsiya) */
+.section-video{
+  position:relative; height:80vh; overflow:hidden; display:flex;
+  align-items:center; justify-content:center; text-align:center;
+}
+.section-video video{
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  object-fit:cover; z-index:0; transition:opacity 1s ease;
+  opacity:0;
+}
+.section-video video.show{
+  opacity:1;
+}
+.section-video .overlay{
+  position:relative; z-index:2; color:#fff; padding:20px;
+}
+.section-video h2{font-size:36px;margin:0;}
+.section-video p{font-size:18px;margin-top:10px;}
+
+/* Footer */
+footer{ text-align:center; padding:40px 20px; background:#111; color:#888; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">BMW</div>
+  <nav>
+    <a href="#models">Modellar</a>
+    <a href="#gallery">Galereya</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <!-- Hero Videos -->
+  <video class="show" src="https://www.bmw.com/content/dam/bmw/marketBMWCOM/bmw_com/categories/digital-journey/panoramic/panoramic-01-stage-hd.mp4" autoplay muted loop></video>
+  <video src="https://www.bmw.com/content/dam/bmw/marketBMWCOM/bmw_com/categories/digital-journey/panoramic/panoramic-10-media-hd.mp4" autoplay muted loop></video>
+  <video src="https://www.bmw.com/content/dam/bmw/marketBMWCOM/bmw_com/categories/digital-journey/panoramic/panoramic-15-media-hd.mp4" autoplay muted loop></video>
+
+  <div class="overlay">
+    <div class="logo-anim">
+      <img src="https://www.bmw.com/etc.clientlibs/settings/wcm/designs/bmwcom/base/resources/ci2020/img/logo-bmw-com-gray.svg" alt="BMW Logo">
+    </div>
+    <h1>BMW — Adrenaline Drive</h1>
+    <p>Full speed, power, and innovation — feel the thrill of BMW</p>
+    <div class="cta">
+      <a href="#models">Mashinalarni ko'rish</a>
+      <a href="#gallery">Galereyaga o'tish</a>
+    </div>
+
+    <div class="cta-configure">
+      <a href="https://configure.bmw.ru/ru_RU/configure/F90/81CH/FLKSW,P0300,S01CR,S01MA,S0223,S0248,S02FQ,S02TB,S02VB,S02VC,S0423,S0428,S0431,S0459,S0465,S0481,S0494,S04GQ,S04T8,S04UR,S04WN,S0508,S0534,S0552,S05AC,S0610,S0688,S06AE,S06AF,S06AK,S06C3,S06NS,S06U3,S06U8,S06UD,S0754,S0760,S0775,S07CG,S07M9,S07MA,S07NX,S0891,S08LR,S0ZMA" target="_blank">BMW-ni Sozlash</a>
+    </div>
+  </div>
+</section>
+
+<!-- Models Section -->
+<section id="models">
+<h2>Mashhur Modellar</h2>
+<div class="models">
+  <div class="model"><img src="https://images.prismic.io/carwow/aadd3a22-6a68-4130-8831-0899b4ddd7ad_LHD+BMW+X5+M+Exterior+5.jpg?auto=format&cs=tinysrgb&fit=max&q=60" alt="BMW X5"></div>
+  <div class="model"><img src="https://all-andorra.com/wp-content/uploads/2022/03/BMW-i8_-blue-version_characteristics-min.png" alt="BMW i8"></div>
+  <div class="model"><img src="https://mediacloud.carbuyer.co.uk/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1686238153/autoexpress/2023/06/BMW%20M3%20CS%202023%20UK.jpg" alt="BMW M3"></div>
+</div>
+</section>
+
+<!-- Gallery Section with video slider -->
+<section id="gallery" class="section-video">
+  <video class="show" src="https://www.bmw.com/video/is/content/BMW/bmwcom/bmw_com/category/performance/racing-lines/rl-01-stage-hd.mp4" autoplay muted loop></video>
+  <video src="https://www.bmw.com/video/is/content/BMW/bmwcom/bmw_com/category/performance/racing-lines/rl-04-media-hd4.mp4" muted loop></video>
+  <video src="https://www.bmw.com/video/is/content/BMW/bmwcom/bmw_com/category/Automotive%20Life/bmw-explained-logo/exl-01-stage-hd9.mp4" muted loop></video>
+  <video src="https://www.bmw.com/content/dam/bmw/marketBMWCOM/bmw_com/categories/freude/sport-sedan/ss-01-stage-hd.mp4" muted loop></video>
+  <video src="https://www.bmw.com/content/dam/bmw/marketBMWCOM/bmw_com/categories/digital-journey/Smart-Assistance/sa-01-stage-hd.mp4" muted loop></video>
+  <video src="https://www.bmw.com/video/is/content/BMW/bmwcom/bmw_com/category/innovation/explained/ee-01-stage-hd.mp4" muted loop></video>
+
+  <div class="overlay">
+    <h2>Video Galereya</h2>
+    <p>BMW modellari — adrenalina va texnologiya uyg‘unligi</p>
+  </div>
+</section>
+
+<!-- Info Section for separation -->
+<section style="padding:80px 40px; background:#111; text-align:center; color:#fff;">
+  <h2>BMW Texnologiyalari</h2>
+  <p>BMWning har bir modeli nafaqat tezlik va quvvat balki innovatsion texnologiyalar bilan ham ajralib turadi. Har bir detal mukammallik va sifatni his qildiradi.</p>
+</section>
+
+<!-- Yangi Fullscreen Video Section -->
+<section class="section-video" style="height:100vh;">
+  <video class="show" src="https://www.bmw.com/content/dam/bmw/marketBMWCOM/bmw_com/categories/digital-journey/hoj/hoj-02-media-hd.mp4" autoplay muted loop></video>
+  <div class="overlay">
+    <h2>BMW Experience</h2>
+    <p>Adrenaline, Innovation, and Ultimate Driving Pleasure</p>
+  </div>
+</section>
+
+
+<footer>
+<p>Ushbu sahifa — Adrenaline namuna. © 2025 BMW Site</p>
+</footer>
+
+<script>
+// Hero video slider
+const heroVideos = document.querySelectorAll('.hero video');
+let currentHero = 0;
+setInterval(()=>{
+  heroVideos[currentHero].classList.remove('show');
+  currentHero = (currentHero+1)%heroVideos.length;
+  heroVideos[currentHero].classList.add('show');
+},8000);
+
+// Gallery video slider
+const galleryVideos = document.querySelectorAll('#gallery video');
+let currentGallery = 0;
+setInterval(()=>{
+  galleryVideos[currentGallery].classList.remove('show');
+  currentGallery = (currentGallery+1)%galleryVideos.length;
+  galleryVideos[currentGallery].classList.add('show');
+},8000);
+</script>
+
+</body>
+</html>

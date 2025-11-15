@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sayt - Hisob yaratish</title>
+<style>
+  :root{
+    --bg: #0f172a;
+    --card: #0b1220cc;
+    --accent: #ff4d6d;
+  }
+  body{
+    margin:0;
+    font-family: "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,#07102a 0%, #0f2a3e 100%);
+    color:#e6eef8;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+  }
+
+  .container{
+    width:100%;
+    max-width:900px;
+    background: rgba(255,255,255,0.03);
+    border-radius:14px;
+    padding:30px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    text-align:center;
+  }
+
+  h1{ margin:0 0 14px 0; font-size:24px; }
+  p{ margin:0 0 22px 0; color:#c7d8f0; opacity:0.85 }
+
+  .btn {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background: linear-gradient(90deg, #ff6b8a, #ff3b6b);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow: 0 6px 20px rgba(255,62,100,0.22);
+    transform: translateZ(0);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{ transform: translateY(2px) scale(.995); box-shadow: 0 4px 14px rgba(255,62,100,0.18); }
+
+  /* Modal overlay */
+  .modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px) saturate(1.1);
+    z-index: 80;
+  }
+  .modal.show{ display:flex; }
+
+  .card {
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    padding: 26px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 12px 40px rgba(3,6,23,0.6);
+    text-align: center;
+    position: relative;
+  }
+
+  .close-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:transparent;
+    border:none;
+    color:#cfe6ff;
+    font-size:20px;
+    cursor:pointer;
+  }
+
+  /* Heart animation */
+  .heart-wrap{
+    position: fixed;
+    pointer-events: none;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%,-50%);
+    z-index: 90;
+  }
+
+  .heart {
+    width:120px;
+    height:120px;
+    transform-origin:center;
+    animation: pop 700ms cubic-bezier(.2,.9,.3,1), floatUp 1.6s ease forwards;
+    filter: drop-shadow(0 12px 30px rgba(255,77,109,0.28));
+  }
+
+  @keyframes pop {
+    0% { transform: scale(.2) rotate(-10deg); opacity:0; }
+    50% { transform: scale(1.05) rotate(6deg); opacity:1; }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity:1; }
+    100% { transform: translateY(-120px) scale(.85); opacity:0; }
+  }
+
+  /* small sparkle */
+  .sparkles{
+    position:absolute;
+    inset: -12px -12px auto auto;
+    width: 36px;
+    height: 36px;
+    opacity: 0.95;
+    animation: spin 1200ms linear infinite;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg) translateX(0); }
+    100% { transform: rotate(360deg) translateX(0); }
+  }
+
+  /* simple form inside modal */
+  .form-row{ display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+  .form-row input{
+    padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02); color:#eaf6ff;
+  }
+  .form-row button{
+    margin-top:6px; padding:10px; border-radius:8px; border:none; font-weight:600; cursor:pointer;
+    background: linear-gradient(90deg,#6ee7b7,#34d399);
+  }
+
+  /* responsive */
+  @media (max-width:520px){
+    .heart{ width:86px; height:86px; }
+    .container{ padding:20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Saytga xush kelibsiz</h1>
+  <p>Quyidagi tugma bosilganda qalb animatsiyasi va hisob yaratish oynasi ochiladi.</p>
+
+  <button id="createBtn" class="btn" type="button" aria-haspopup="dialog" aria-controls="signupModal">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 21s-7.5-4.35-9.5-7.1C.6 10.6 4.6 6 8.3 7.2 10 7.8 11 9.1 12 10.5 13 9.1 14 7.8 15.7 7.2 19.4 6 23.4 10.6 21.5 13.9 19.5 16.65 12 21 12 21z" fill="#fff"/>
+    </svg>
+    Hisobingizni yarating
+  </button>
+</div>
+
+<div id="heartWrap" class="heart-wrap" aria-hidden="true"></div>
+
+<div id="signupModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="card" role="document">
+    <button class="close-btn" id="closeModal" aria-label="Yopish">&times;</button>
+    <div style="font-size:28px; margin-bottom:6px;"> Qabul qilindi!</div>
+    <div id="modalTitle" style="opacity:0.9; margin-bottom:10px;">Hisob yaratishni yakunlash uchun ma'lumot kiriting</div>
+
+    <form class="form-row" onsubmit="event.preventDefault(); finishSignup();">
+      <input type="text" id="name" placeholder="Ismingiz" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <button type="submit">Hisob yaratish</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('createBtn');
+  const heartWrap = document.getElementById('heartWrap');
+  const modal = document.getElementById('signupModal');
+  const closeModal = document.getElementById('closeModal');
+
+  function makeHeart() {
+    heartWrap.innerHTML = '';
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox","0 0 24 24");
+    svg.classList.add('heart');
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stop-color="#ff8aa0" />
+          <stop offset="100%" stop-color="#ff3b6b" />
+        </linearGradient>
+      </defs>
+      <path d="M12 21s-7.5-4.35-9.5-7.1C.6 10.6 4.6 6 8.3 7.2 10 7.8 11 9.1 12 10.5 13 9.1 14 7.8 15.7 7.2 19.4 6 23.4 10.6 21.5 13.9 19.5 16.65 12 21 12 21z"
+            fill="url(#g1)"></path>
+    `;
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkles';
+    sparkle.innerHTML = '<svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M12 2l1.7 4.3L18 8l-4.3 1.7L12 14l-1.7-4.3L6 8l4.3-1.7L12 2z" fill="#fff" opacity="0.9"/></svg>';
+
+    heartWrap.appendChild(svg);
+    heartWrap.appendChild(sparkle);
+
+    setTimeout(()=> heartWrap.innerHTML = '', 1800);
+  }
+
+  function openModal() {
+    modal.classList.add('show');
+    document.getElementById('name').focus();
+  }
+
+  function closeModalFn() {
+    modal.classList.remove('show');
+  }
+
+  function finishSignup(){
+    makeHeart();
+    setTimeout(closeModalFn, 900);
+
+    // BMW.html ga avtomatik yo'naltirish
+    setTimeout(() => {
+        window.location.href = 'BMW.html';
+    }, 1000);
+  }
+
+  btn.addEventListener('click', ()=>{
+    makeHeart();
+    setTimeout(openModal, 250);
+  });
+
+  closeModal.addEventListener('click', closeModalFn);
+  modal.addEventListener('click', function(e){
+    if (e.target === modal) closeModalFn();
+  });
+
+  document.addEventListener('keydown', (e)=>{
+    if (e.key === 'Escape') closeModalFn();
+  });
+</script>
+</body>
+</html>

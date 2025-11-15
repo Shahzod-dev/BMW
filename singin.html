@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro‘yxatdan o‘tish</title>
+    <link rel="stylesheet" href="css/stile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="img/bmw-sin up.webp" type="image/x-icon">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- LEFT -->
+    <div class="left-section">
+        <div class="img-box">
+            <img src="img/bmw-sin up.webp" alt="Signup image">
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-section">
+        <h1>Hisobingizni <br> yarating</h1>
+        <p class="sub">Iltimos, ma’lumotlaringizni kiriting va xaridni boshlang.</p>
+
+        <button class="google-btn" onclick="location.href='hisob.html'">
+            <img src="https://meest.shopping/uploads/images/d94a60c6902e7642364f1d2f4baa19f5.png" alt="Google">
+            Google orqali ro‘yxatdan o‘tish
+        </button>
+
+        <div class="divider">Yoki</div>
+
+        <form onsubmit="openSite(event)">
+            <label>Ism *</label>
+            <input type="text" placeholder="Ismingizni kiriting" required>
+
+            <label>Email *</label>
+            <input type="email" placeholder="example@gmail.com" required>
+
+            <label>Parol *</label>
+            <input type="password" placeholder="Parolingiz" required>
+
+            <button type="submit" class="submit-btn">Hisob yaratish</button>
+        </form>
+
+        <p class="signin">
+            Hisobingiz bormi?
+            <a href="#">Kirish</a>
+        </p>
+    </div>
+
+</div>
+
+<script>
+    function openSite(e) {
+        e.preventDefault();
+        alert("Hisobingiz muvaffaqiyatli yaratildi!");
+        window.location.href = "sait.html";
+    }
+</script>
+
+</body>
+</html>

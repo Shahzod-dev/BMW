@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW</title>
+<link rel="shortcut icon" href="https://www.bmw.com/etc.clientlibs/settings/wcm/designs/bmwcom/base/resources/ci2020/img/logo-bmw-com-gray.svg" type="image/x-icon">
+<link rel="stylesheet" href="css/sait.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:#000;color:#fff;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+
+/* Navbar */
+nav{
+  position:fixed;top:0;left:0;width:100%;height:70px;
+  background:rgba(0,0,0,0.7);display:flex;justify-content:space-between;align-items:center;padding:0 40px;z-index:1000;
+}
+nav .logo{color:#fff;font-size:1.5rem;font-weight:700;cursor:pointer;}
+nav ul{display:flex;gap:30px;}
+nav ul li{position:relative;color:#fff;font-weight:500;cursor:pointer;}
+nav ul li:hover{color:#00bfff;}
+nav ul li ul{position:absolute;top:40px;left:0;background:#111;padding:10px 0;display:none;border-radius:5px;}
+nav ul li:hover ul{display:block;}
+nav ul li ul li{padding:10px 20px;white-space:nowrap;}
+
+/* Hero Video Slider */
+.hero{width:100%;height:100vh;position:relative;overflow:hidden;}
+.hero video{
+  position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease;
+}
+.hero video.active{opacity:1;}
+.hero-text{
+  position:absolute;bottom:80px;left:50%;transform:translateX(-50%);color:#fff;text-align:center;
+}
+.hero-text h1{font-size:3rem;margin-bottom:20px;text-shadow:0 0 20px rgba(0,0,0,0.5);}
+.hero-text p{font-size:1.2rem;text-shadow:0 0 10px rgba(0,0,0,0.5);}
+
+/* Sections */
+section{padding:100px 20px;max-width:1200px;margin:0 auto;}
+section h2{font-size:2rem;margin-bottom:40px;text-align:center;}
+section p{font-size:1rem;text-align:center;margin-bottom:20px;}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.gallery img{width:100%;height:200px;object-fit:cover;border-radius:12px;transition:transform 0.5s ease,filter 0.5s ease;opacity:0;transform:translateY(50px);}
+.gallery img:hover{transform: scale(1.05) rotate(2deg);filter:brightness(1.1);}
+
+/* Upload section */
+.upload-section{text-align:center;opacity:0;transform:translateY(50px);}
+.upload-section input[type="file"]{padding:10px;margin-top:10px;}
+.preview{margin-top:20px;width:250px;height:250px;border:2px dashed #fff;display:flex;justify-content:center;align-items:center;margin-left:auto;margin-right:auto;border-radius:12px;background:#111;}
+.preview img{max-width:100%;max-height:100%;}
+
+/* Footer */
+footer{padding:40px;background:#111;color:#fff;text-align:center;font-size:0.9rem;}
+
+/* Responsive */
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .hero-text h1{font-size:2rem;}
+  .hero-text p{font-size:1rem;}
+  .gallery img{height:150px;}
+  .preview{width:200px;height:200px;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">BMW</div>
+  <ul>
+    <li>Models
+      <ul>
+        <li>Series 3</li>
+        <li>Series 5</li>
+        <li>Series 7</li>
+      </ul>
+    </li>
+    <li>Gallery</li>
+    <li>Services</li>
+    <li>Contact</li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <!-- Hero Videos -->
+  <video class="active" src="https://www.bmw.com/content/dam/bmw/marketBMWCOM/bmw_com/categories/digital-journey/hoj/hoj-07-media-hd.mp4" muted autoplay loop></video>
+
+
+  <div class="hero-text">
+    <h1>BMW</h1>
+    <p>Experience the ultimate driving machine</p>
+  </div>
+</div>
+
+<section id="gallery">
+  <h2>BMW Foto Dizaing</h2>
+  <div class="gallery">
+    <img src="https://i.pinimg.com/736x/79/65/60/7965607a148b9191eb35f898d938aaad.jpg" alt="">
+    <img src="https://yt3.googleusercontent.com/ytc/AIdro_l0sCqAzjKFI-Ydn1ilDl7OuxNXbvpYM1vJUWgd7syVenE=s900-c-k-c0x00ffffff-no-rj" alt="">
+    <img src="https://static6.tgstat.ru/channels/_0/46/46fc3859014197f9b0767d4218ac40e5.jpg" alt="">
+    <img src="https://i.pinimg.com/originals/56/21/2e/56212ed20de5e8a4f0c829b7dea1b014.jpg" alt="">
+    <img src="https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1FJqxn.img?w=1920&h=1080&m=4&q=50" alt="">
+    <img src="https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1nfbnb.img?w=1600&h=900&m=4&q=79" alt="">
+  </div>
+</section>
+
+<section id="upload">
+  <h2>Rasm Yuklash</h2>
+  <div class="upload-section" id="uploadSection">
+    <input type="file" id="fileInput" accept="image/*">
+    <div class="preview" id="preview">
+      <span>Rasm tayyor emas</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 BMW Video Showcase. All rights reserved.
+</footer>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  // Video slider
+  const videos = document.querySelectorAll('.hero video');
+  let current = 0;
+  setInterval(()=>{
+    videos[current].classList.remove('active');
+    current = (current+1)%videos.length;
+    videos[current].classList.add('active');
+  },8000);
+
+  // Upload preview
+  const fileInput=document.getElementById('fileInput');
+  const preview=document.getElementById('preview');
+  fileInput.addEventListener('change',function(){
+    const file=this.files[0];
+    if(file){
+      const reader=new FileReader();
+      reader.onload=function(e){
+        preview.innerHTML='';
+        const img=document.createElement('img');
+        img.src=e.target.result;
+        preview.appendChild(img);
+      }
+      reader.readAsDataURL(file);
+    } else { preview.innerHTML='<span>Rasm tayyor emas</span>'; }
+  });
+
+  // GSAP scroll animation
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.gallery img').forEach((img,i)=>{
+    gsap.to(img,{
+      scrollTrigger:{trigger:img,start:"top 80%",toggleActions:"play none none none"},
+      opacity:1,y:0,duration:1,delay:i*0.2,ease:"power3.out"
+    });
+  });
+  gsap.to('#uploadSection',{
+    scrollTrigger:{trigger:'#uploadSection',start:"top 80%",toggleActions:"play none none none"},
+    opacity:1,y:0,duration:1.2,ease:"power3.out"
+  });
+</script>
+
+</body>
+</html>
